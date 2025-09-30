@@ -1,0 +1,230 @@
+SQL*Plus: Release 21.0.0.0.0 - Production on Mon Sep 29 23:28:10 2025
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle.  All rights reserved.
+
+Enter user-name: system
+Enter password:
+Last Successful login time: Mon Sep 29 2025 22:14:04 -07:00
+
+Connected to:
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+
+SQL> create table product(pid int, pname varchar(20), price int);
+
+Table created.
+
+SQL> insert into product(pid, pname, price) values(1, 'Mobile', 20000);
+
+1 row created.
+
+SQL> insert into product(pid, pname, price) values(2, 'Computer', 700000);
+
+1 row created.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> select * from product;
+
+       PID PNAME                     PRICE
+---------- -------------------- ----------
+         1 Mobile                    20000
+         2 Computer                 700000
+
+SQL> C:\Users\ADMIN\Desktop\dbms\Implicit.sql
+SP2-0023: String not found.
+SQL> @C:\Users\ADMIN\Documents\dbms\implict.sql
+
+PL/SQL procedure successfully completed.
+
+SQL> select * from product
+  2  ;
+
+       PID PNAME                                                   PRICE
+---------- -------------------------------------------------- ----------
+         1 Mobile                                                  20000
+         2 Computer                                                700000
+         3 Tablet                                                  18000
+
+SQL> @C:\Users\ADMIN\Documents\dbms\explicit.sql
+
+PL/SQL procedure successfully completed.
+
+SQL> set serveroutput on
+SQL> @C:\Users\ADMIN\Documents\dbms\explicit.sql
+ID: 1, Name: Mobile, Price: 20000
+ID: 2, Name: Computer, Price:700000
+ID: 3, Name: Tblet, Price: 18000
+
+PL/SQL procedure successfully completed.
+
+SQL> @C:\Users\ADMIN\Documents\dbms\parameterized.sql
+ID: 1, Name: Mobile, Price: 20000
+ID: 2, Name: Computer, Price:700000
+ID: 3, Name: Tblet, Price: 18000
+
+PL/SQL procedure successfully completed.
+
+SQL> insert into product (pid,pname,price) values ( 4,'Headphone',5000.00);
+
+1 row created.
+
+SQL> @C:\Users\ADMIN\Documents\dbms\parameterized.sql
+ID: 1, Name: Mobile, Price: 20000
+ID: 2, Name: Computer, Price:700000
+ID: 3, Name: Tblet, Price: 18000
+
+
+PL/SQL procedure successfully completed.
+
+SQL> @C:\Users\ADMIN\Documents\dbms\update.sql
+Prices updated for low-cost products.
+
+PL/SQL procedure successfully completed.
+
+SQL> select * from product;
+
+       PID PNAME                                                   PRICE
+---------- -------------------------------------------------- ----------
+         1 Mobile                                                  20000
+         2 Computer                                                70000
+         3 Table                                                   18000
+         4 Headphone                                                5000
+
+SQL> insert into product (pid,pname,price) values ( 5,'Watch',4000.00);
+
+1 row created.
+
+SQL> select * from product;
+
+       PID PNAME                                                   PRICE
+---------- -------------------------------------------------- ----------
+         1 Mobile                                                  20000
+         2 Computer                                                70000
+         3 Table                                                   18000
+         4 Headphone                                                5000
+         5 Watch                                                    4000
+
+SQL> @C:\Users\ADMIN\Documents\dbms\update.sql
+Prices updated for low-cost products.
+
+PL/SQL procedure successfully completed.
+
+SQL> select * from product;
+
+       PID PNAME                                                   PRICE
+---------- -------------------------------------------------- ----------
+         1 Mobile                                                  4000
+         2 Computer                                                4000
+         3 Tablet                                                  4000
+         4 Hadphone                                                4000
+         5 Watch                                                   4000
+
+SQL> update product set price = 80000.000 where pid = 1;
+
+1 row updated.
+
+SQL> select * from product;
+
+       PID PNAME                                                   PRICE
+---------- -------------------------------------------------- ----------
+         1 Mobile                                                 20000
+         2 Computer                                                4000
+         3 Tablet                                                  4000
+         4 Hadphone                                                4000
+         5 Watch                                                   4000
+
+SQL> update product set price = 20000.000 where pid = 2;
+
+1 row updated.
+
+SQL> update product set price = 10000.000 where pid = 3;
+
+1 row updated.
+
+SQL> update product set price = 5000.000 where pid = 4;
+
+1 row updated.
+
+SQL> update product set price = 3000.000 where pid = 5;
+
+1 row updated.
+
+SQL> select * from product;
+
+       PID PNAME                                                   PRICE
+---------- -------------------------------------------------- ----------
+         1 Mobile                                                 20000
+         2 Computer                                               70000
+         3 Tablet                                                 10000
+         4 Hadphone                                                5000
+         5 Watch                                                   3000
+
+SQL> @C:\Users\ADMIN\Documents\dbms\update.sql
+Prices updated for low-cost products.
+
+PL/SQL procedure successfully completed.
+
+SQL> select * from product;
+
+       PID PNAME                                                   PRICE
+---------- -------------------------------------------------- ----------
+         1 Mobile                                                  3300
+         2 Computer                                                3300
+         3 Tablet                                                  3300
+         4 Hadphone                                                3300
+         5 Watch                                                   3300
+
+
+SQL> update product set price = 80000.000 where pid = 1;
+
+1 row updated.
+
+SQL> update product set price = 20000.000 where pid = 2;
+
+1 row updated.
+
+SQL> update product set price = 10000.000 where pid = 3;
+
+1 row updated.
+
+SQL> update product set price = 5000.000 where pid = 4;
+
+1 row updated.
+
+SQL> update product set price = 3000.000 where pid = 5;
+
+1 row updated.
+
+SQL> select * from product;
+
+       PID PNAME                                                   PRICE
+---------- -------------------------------------------------- ----------
+         1 Mobile                                                 20000
+         2 Computer                                               70000
+         3 Tablet                                                 10000
+         4 Hadphone                                                5000
+         5 Watch                                                   3000
+
+
+
+SQL> @C:\Users\ADMIN\Documents\dbms\update.sql
+Prices updated for low-cost products.
+
+PL/SQL procedure successfully completed.
+
+SQL> select * from product;
+
+       PID PNAME                                                   PRICE
+---------- -------------------------------------------------- ----------
+         1 Mobile                                                 20000
+         2 Computer                                               70000
+         3 Tablet                                                 10000
+         4 Hadphone                                                5000
+         5 Watch                                                   3300
+
+SQL>
